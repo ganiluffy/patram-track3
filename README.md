@@ -17,6 +17,8 @@ with a decision a business can act on:
 [2-page write-up](submission/writeup.pdf) &middot; [Slides](submission/slides.pdf) &middot;
 [Every answer, with its status (CSV)](results/gst/answers.csv)
 
+![The live prototype: one invoice checked, one field sent to a person with the reason](submission/snapshots/7_live_prototype.jpg)
+
 ---
 
 ## Results at a glance
@@ -241,14 +243,18 @@ can be pointed at new documents. Runs are resumable: Patram's raw outputs are ca
 - Filter the table to **Needs a person** or **Trusted** fields.
 - **Human review:** the person types the correct value for each REVIEW field and presses **Approve and export**. The
   approved JSON marks every value as from TrustLayer or from the person, and keeps Patram's original value for audit.
-- One-click samples (hidden instruction, handwritten, blurred, clean, receipt), plus *How it works* and *Benchmark
-  results* tabs.
+- **Check many documents:** upload up to 10 invoices at once. TrustLayer shows which documents can go straight through
+  and which fields need a person, and exports every field of every document as one CSV.
+- Click a sample thumbnail (hidden instruction, handwritten, blurred, clean, receipt) to check it in one step. A colour
+  bar shows the share of fields accepted, sent to review and abstained. *How it works* and *Benchmark results* tabs.
 - If the page cannot be read as that document type (for example a photo that is not an invoice), every field goes
   to REVIEW: nothing is ever silently accepted or marked "not on the page".
 
 We tested it on documents it had never seen: newly generated invoices delivered as a PDF, as page 2 of a two-page
 PDF and as a sideways, blurred phone JPEG (all 9 fields correct and accepted each time), a different CORD receipt,
 a photo that is not a document (all fields sent to review), and a corrupt file (a clear error message).
+
+![Batch mode: four invoices checked in one go](submission/snapshots/8_batch_mode.jpg)
 
 ## Deploy the live prototype (free)
 

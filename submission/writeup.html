@@ -23,7 +23,7 @@ code { font: 8.6pt ui-monospace, Consolas, monospace; background: #f4f4f4; paddi
 <h1>TrustLayer for Patram 1.5</h1>
 <p style="font-size:11.5pt;margin:0 0 2px"><b>Zero silent errors in Indian invoice extraction</b></p>
 <p class="sub">BharatGen Patram Innovision, Track 3 &middot; Code: github.com/ganiluffy/patram-track3 &middot;
-Demo: huggingface.co/spaces/ganiluffygari/patram-track3-demo</p>
+Live prototype: patram-track3.onrender.com</p>
 
 <h2>1. Problem and idea</h2>
 <p>A document model that is right 95% of the time is still unusable for invoices if nobody knows <i>which</i> 5% is wrong.
@@ -105,7 +105,7 @@ Only the checksum stopped it. A field with no checksum or arithmetic behind it (
 <li><b>The crop tiebreak hurts on receipts</b> (93.8% &rarr; 90.7%). Receipts are long and narrow, and the crop brings back wrong values that match
 one of the two disagreeing reads. The right setting is document-type specific: on receipts we would ship checks + second read.</li>
 <li><b>Card payments read as cash.</b> Patram often copies the card amount into <code>cash</code>; it matches the total, so the checks
-cannot catch it. Together with CORD label gaps (values printed but not labelled), this explains most of the 17This is the largest group of the 17&ndash;27 remaining CORD errors, alongside CORD label gaps (values printed but not labelled).ndash;27 remaining CORD errors; every one is listed in <code>results/cord/answers.csv</code>.</li>
+cannot catch it. Together with CORD label gaps (values printed but not labelled), this explains most of the 17&ndash;27 remaining CORD errors; every one is listed in <code>results/cord/answers.csv</code>.</li>
 <li><b>Prompt echo.</b> Patram sometimes copies the prompt's hint into the JSON key (<code>"total (amount to pay)"</code>); before we fixed
 the parser, this made every second read look like a disagreement.</li>
 </ul>
@@ -118,7 +118,14 @@ rates or a different place of supply will be flagged more often: that lowers cov
 across the date, invoice number format and seller history for fields with no arithmetic.</li>
 </ul>
 
-<h2>8. Reproduce</h2>
+<h2>8. Live prototype</h2>
+<p><b>patram-track3.onrender.com</b> runs the same pipeline on any new PDF, scan or phone photo. It shows every field with its status and
+reason, what each layer found, and Patram's two reads side by side. A person corrects the REVIEW fields and exports an approved JSON that
+records which values came from TrustLayer and which from the person. Batch mode checks up to 10 documents and exports one CSV. On
+documents it had never seen (a new PDF, page 2 of a PDF, a sideways blurred phone photo) every field was correct and accepted; a photo
+that is not an invoice sent every field to review.</p>
+
+<h2>9. Reproduce</h2>
 <p><code>python gen_invoices.py --n 100 --out data/gst --seed 1</code>, <code>python cord.py --out data/cord</code>, then
 <code>python evaluate.py --type gst --data data/gst --out results/gst</code>. The saved raw model outputs are in the repo:
 <code>--score-only</code> rebuilds every number above without calling the model. <code>python test_local.py</code> is a no-GPU self-check.</p>

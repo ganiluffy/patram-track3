@@ -4,6 +4,7 @@ back as ACCEPT / REVIEW / ABSTAIN with the reason, and a person can correct the 
 Needs PATRAM_API_KEY (BharatGen's hosted Patram 1.5), or HF_TOKEN and a GPU. Runs locally (`python app.py`,
 then open http://localhost:7860) or on a free host such as Render (see render.yaml).
 """
+import csv
 import html
 import json
 import os
@@ -30,7 +31,21 @@ LABELS = {"seller_gstin": "Seller GSTIN", "buyer_gstin": "Buyer GSTIN", "invoice
 MEANING = {"accept": "Trusted: used automatically", "review": "Send to a person", "abstain": "Not on the page"}
 FILTERS = ["All fields", "Needs a person", "Trusted"]
 DISAGREE = "reads disagree, no majority"
-EMPTY = '<div class="tl-empty">Upload a document (or pick a sample) and press <b>Check this document</b>.</div>'
+EMPTY = """<div class="tl-welcome">
+  <div class="tl-how3">
+    <div><b>1</b><span>Upload a PDF, scan or phone photo<br><i>or click a sample on the left</i></span></div>
+    <div><b>2</b><span>Choose GST invoice or shop receipt</span></div>
+    <div><b>3</b><span>Press <u>Check this document</u><br><i>about 10&ndash;25 seconds</i></span></div>
+  </div>
+  <p><b>You get:</b> every field with <span class="tl-badge tl-accept">&#10003; ACCEPT</span>
+  <span class="tl-badge tl-review">! REVIEW</span> or <span class="tl-badge tl-abstain">&#8709; ABSTAIN</span> and the reason,
+  what each check found, a side-by-side view of Patram's reads, and a review panel where a person fixes the unsure
+  fields and exports the approved result.</p>
+</div>"""
+ICON = {"accept": "&#10003;", "review": "!", "abstain": "&#8709;"}
+MAX_BATCH = 10
+DOC_AUTO = '<span class="tl-badge tl-accept">&#10003; AUTOMATIC</span>'
+DOC_NEEDS = '<span class="tl-badge tl-review">! NEEDS A PERSON</span>'
 
 
 def fmt(v):
@@ -38,7 +53,7 @@ def fmt(v):
 
 
 def badge(status):
-    return f'<span class="tl-badge tl-{status}">{status.upper()}</span>'
+    return f'<span class="tl-badge tl-{status}">{ICON[status]} {status.upper()}</span>'
 
 
 def load_page(path, page):
@@ -54,7 +69,7 @@ def load_page(path, page):
 
 def fields_table(state, which):
     if not state:
-        return EMPTY
+        return ""
     keep = {"All fields": {"accept", "review", "abstain"}, "Needs a person": {"review"}, "Trusted": {"accept"}}[which]
     rows = [(f, r) for f, r in state["fields"].items() if r["status"] in keep]
     if not rows:
@@ -112,7 +127,9 @@ def analyse(path, kind_label, page, which, progress=gr.Progress()):
         head, tone = (f"{n['review']} of {total} fields sent to a person; "
                       "the rest can be used automatically."), "warn"
     page_note = f" &middot; page {min(max(int(page or 1), 1), pages)} of {pages}" if pages > 1 else ""
-    verdict = (f'<div class="tl-verdict tl-{tone}">{head}</div><div class="tl-cards">'
+    bar = "".join(f'<span class="tl-b-{s}" style="width:{100 * n[s] / total:.1f}%" title="{n[s]} {s}"></span>'
+                  for s in ("accept", "review", "abstain") if n[s])
+    verdict = (f'<div class="tl-verdict tl-{tone}">{head}</div><div class="tl-bar">{bar}</div><div class="tl-cards">'
                + "".join(f'<div class="tl-card tl-c-{s}"><b>{n[s]}</b><span>{s.upper()}</span><i>{MEANING[s]}</i></div>'
                          for s in ("accept", "review", "abstain"))
                + f'<div class="tl-card tl-c-auto"><b>{round(100 * n["accept"] / total)}%</b><span>AUTOMATED</span>'
@@ -181,6 +198,49 @@ def approve(state, rows):
     changed = sum(1 for f, v in fixed.items() if (v or "") != old[f])
     gr.Info(f"Approved: {len(fixed)} field(s) checked by a person, {changed} corrected.")
     return str(out)
+
+
+def batch(paths, kind_label, progress=gr.Progress()):
+    """Check several documents in one go: a summary per document, and every field of every document as CSV."""
+    if not paths:
+        raise gr.Error("Upload one or more invoices or receipts first.")
+    if len(paths) > MAX_BATCH:
+        raise gr.Error(f"Please upload at most {MAX_BATCH} documents at a time.")
+    schema = SCHEMAS[TYPES[kind_label]]
+    out = Path(tempfile.mkdtemp()) / "trustlayer_batch.csv"
+    rows, auto, flagged, t = [], 0, 0, time.time()
+    with open(out, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["file", "field", "value", "status", "reason"])
+        for i, p in enumerate(paths):
+            name = Path(p).name
+            progress(i / len(paths), desc=f"Document {i + 1} of {len(paths)}: {name}")
+            try:
+                img, _ = load_page(p, 1)
+                result = judge(schema, *read_document(ask, schema, img))
+            except Exception as e:
+                rows.append(f'<tr><td class="tl-field">{html.escape(name)}</td><td colspan="5" class="tl-why">'
+                            f"could not be checked ({type(e).__name__}); send to a person</td></tr>")
+                w.writerow([name, "", "", "review", "file could not be checked"])
+                continue
+            for f, r in result.items():
+                w.writerow([name, f, "" if r["value"] is None else r["value"], r["status"], "; ".join(r["reasons"])])
+            n = {s: sum(r["status"] == s for r in result.values()) for s in ("accept", "review", "abstain")}
+            need = [f'<b>{LABELS.get(f, f)}</b>: {html.escape("; ".join(r["reasons"]))}'
+                    for f, r in result.items() if r["status"] == "review"]
+            auto += not need
+            flagged += len(need)
+            rows.append(f'<tr class="{"tl-row-review" if need else ""}"><td class="tl-field">{html.escape(name)}</td>'
+                        f'<td>{DOC_NEEDS if need else DOC_AUTO}</td><td>{n["accept"]}</td>'
+                        f'<td>{n["review"]}</td><td>{n["abstain"]}</td>'
+                        f'<td class="tl-why">{"<br>".join(need) or "fully automatic"}</td></tr>')
+    head = (f'<div class="tl-verdict tl-{"good" if auto == len(paths) else "warn"}">{len(paths)} document'
+            f'{"s" * (len(paths) > 1)} checked in {time.time() - t:.0f} s: {auto} fully automatic, '
+            f'{flagged} field{"s" * (flagged != 1)} sent to a person.</div>')
+    table = ('<div class="tl-scroll"><table class="tl-table"><thead><tr><th>File</th><th>Document</th><th>Accept</th>'
+             '<th>Review</th><th>Abstain</th><th>What needs a person</th></tr></thead><tbody>'
+             + "".join(rows) + "</tbody></table></div>")
+    return head + table, str(out)
 
 
 HERO = """<div class="tl-hero">
@@ -276,16 +336,30 @@ CSS = """
 .tl-scroll {overflow-x: auto} .tl-cmp td, .tl-cmp th {padding: 6px 6px; font-size: 12.5px}
 .tl-diff {background: rgba(239,68,68,.15)} .tl-note {font-size: 12.5px; opacity: .75; margin-top: 6px}
 .tl-go {font-size: 17px !important; min-height: 50px}
-@media (max-width: 800px) {.tl-stats, .tl-cards {grid-template-columns: repeat(2, 1fr)} .tl-steps {grid-template-columns: 1fr}
+.tl-welcome {border: 2px dashed rgba(148,163,184,.6); border-radius: 14px; padding: 18px 20px}
+.tl-welcome p {margin: 14px 0 0; font-size: 14.5px; line-height: 1.6}
+.tl-how3 {display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px}
+.tl-how3 div {display: flex; gap: 10px; align-items: flex-start; background: rgba(59,130,246,.08); border-radius: 12px; padding: 12px}
+.tl-how3 b {flex: none; width: 30px; height: 30px; border-radius: 50%; background: #2563eb; color: #fff !important;
+  display: flex; align-items: center; justify-content: center; font-size: 15px}
+.tl-how3 span {font-size: 14px; line-height: 1.35} .tl-how3 i {opacity: .7; font-size: 12.5px}
+.tl-bar {display: flex; height: 12px; border-radius: 999px; overflow: hidden; margin: -2px 0 12px; background: rgba(148,163,184,.25)}
+.tl-b-accept {background: #22c55e} .tl-b-review {background: #f59e0b} .tl-b-abstain {background: #9ca3af}
+.tl-privacy {font-size: 12.5px; opacity: .75; margin: -4px 0 4px}
+.tl-foot {text-align: center; font-size: 13px; opacity: .8; padding: 14px 0 4px}
+.tl-samples, .tl-samples .gallery-container, .tl-samples .grid-wrap {height: auto !important; min-height: 0 !important; overflow: hidden !important}
+.tl-samples .grid-container {grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 8px !important}
+.tl-samples .gallery-item, .tl-samples .thumbnail-item {height: 120px !important; width: 100% !important; min-width: 0 !important}
+.tl-samples .caption-label {font-size: 12px !important; max-width: 95% !important}
+@media (max-width: 800px) {.tl-stats, .tl-cards {grid-template-columns: repeat(2, 1fr)} .tl-steps, .tl-how3 {grid-template-columns: 1fr}
   .tl-hero h1 {font-size: 28px}}
 """
 
 THEME = gr.themes.Soft(primary_hue="blue", secondary_hue="emerald", radius_size="lg")
 
 G, R = "GST invoice (India)", "Shop receipt"
-SAMPLES = [("Hidden instruction", "injection_gstin_caught.png", G), ("Handwritten", "handwritten.png", G),
-           ("Blurred, no buyer GSTIN", "no_buyer_gstin_abstain.png", G), ("Clean invoice", "clean.png", G),
-           ("Shop receipt", "cord_receipt.png", R)]
+SAMPLES = [("Injection", "injection_gstin_caught.png", G), ("Handwritten", "handwritten.png", G),
+           ("Blurred", "no_buyer_gstin_abstain.png", G), ("Clean", "clean.png", G), ("Receipt", "cord_receipt.png", R)]
 
 with gr.Blocks(title="TrustLayer for Patram 1.5") as demo:
     state = gr.State(None)
@@ -300,11 +374,13 @@ with gr.Blocks(title="TrustLayer for Patram 1.5") as demo:
                         kind = gr.Radio(list(TYPES), value="GST invoice (India)", label="2. Document type", scale=3)
                         page = gr.Number(value=1, precision=0, label="PDF page", scale=1, min_width=90)
                     go = gr.Button("3. Check this document", variant="primary", elem_classes="tl-go")
-                    gr.Markdown("**No invoice at hand? One click loads and checks a sample** "
-                                "<span style='opacity:.7'>(synthetic invoices; the receipt is from the public CORD-v2 dataset)</span>")
-                    with gr.Row():
-                        sample_btns = [(gr.Button(label, size="sm", variant="secondary"), name, k)
-                                       for label, name, k in SAMPLES]
+                    gr.HTML('<div class="tl-privacy">Your file is sent to BharatGen\'s hosted Patram 1.5 to be read. '
+                            'Please use sample or test documents, not real personal or financial ones.</div>')
+                    gr.Markdown("**No invoice at hand? Click a sample to check it** <span style='opacity:.7'>"
+                                "(synthetic invoices; the receipt is from the public CORD-v2 dataset)</span>")
+                    samples = gr.Gallery([(f"examples/{name}", label) for label, name, _ in SAMPLES], show_label=False,
+                                         columns=5, rows=1, height="auto", allow_preview=False, object_fit="cover",
+                                         elem_classes="tl-samples")
                     preview = gr.Image(label="Page that was read", interactive=False, height=460)
                 with gr.Column(scale=7):
                     verdict = gr.HTML(EMPTY)
@@ -323,6 +399,20 @@ with gr.Blocks(title="TrustLayer for Patram 1.5") as demo:
                     with gr.Accordion("Downloads and raw model output (for auditing)", open=False):
                         download = gr.File(label="Full TrustLayer result (JSON)", height=80)
                         raw = gr.JSON(label="Patram's raw answers")
+        with gr.Tab("Check many documents"):
+            gr.Markdown("Upload up to 10 invoices or receipts (first page of each PDF). TrustLayer checks them one "
+                        "after another and tells you which documents can go straight through and which fields need a "
+                        "person. Download every field of every document as one CSV.")
+            with gr.Row(equal_height=False):
+                with gr.Column(scale=4):
+                    files = gr.File(label="Documents (PDF, PNG, JPG, WEBP)", file_count="multiple", type="filepath",
+                                    file_types=[".pdf", ".png", ".jpg", ".jpeg", ".webp"])
+                    bkind = gr.Radio(list(TYPES), value="GST invoice (India)", label="Document type")
+                    bgo = gr.Button("Check all documents", variant="primary", elem_classes="tl-go")
+                    bsample = gr.Button("Try it with the 4 sample invoices", size="sm")
+                with gr.Column(scale=8):
+                    bout = gr.HTML('<div class="tl-welcome">Results for each document appear here.</div>')
+                    bcsv = gr.File(label="Every field of every document (CSV)", height=80)
         with gr.Tab("How it works"):
             gr.Markdown(HOW)
         with gr.Tab("Benchmark results"):
@@ -331,13 +421,25 @@ with gr.Blocks(title="TrustLayer for Patram 1.5") as demo:
                 gr.Image("results/gst/tradeoff.png", label="GST invoices: share sent to a person vs accuracy among accepted",
                          interactive=False)
                 gr.Image("results/cord/tradeoff.png", label="CORD-v2 receipts", interactive=False)
+    gr.HTML('<div class="tl-foot">TrustLayer for Patram 1.5 &middot; '
+            '<a href="https://github.com/ganiluffy/patram-track3" target="_blank">Code on GitHub</a> &middot; '
+            '<a href="https://github.com/ganiluffy/patram-track3/blob/main/submission/writeup.pdf" target="_blank">'
+            '2-page write-up</a> &middot; '
+            '<a href="https://huggingface.co/spaces/ganiluffygari/patram-track3-demo" target="_blank">Results page</a>'
+            ' &middot; Patram 1.5 by BharatGen (Apache-2.0)</div>')
 
     outputs = [preview, verdict, tracker, table, compare, box, review_msg, review, approve_btn, approved, raw, download, state]
     go.click(analyse, [file, kind, page, which], outputs, show_progress_on=verdict)
-    for btn, name, k in sample_btns:
-        btn.click(lambda name=name, k=k: (f"examples/{name}", k, 1), None, [file, kind, page],
-                  api_visibility="private").then(
-            analyse, [file, kind, page, which], outputs, show_progress_on=verdict, api_visibility="private")
+
+    def pick(evt: gr.SelectData):
+        _, name, k = SAMPLES[evt.index]
+        return f"examples/{name}", k, 1
+    samples.select(pick, None, [file, kind, page], api_visibility="private").then(
+        analyse, [file, kind, page, which], outputs, show_progress_on=verdict, api_visibility="private")
+    bgo.click(batch, [files, bkind], [bout, bcsv], show_progress_on=bout)
+    bsample.click(lambda: ([f"examples/{n}" for _, n, k in SAMPLES if k == G], G), None, [files, bkind],
+                  api_visibility="private").then(batch, [files, bkind], [bout, bcsv], show_progress_on=bout,
+                                                 api_visibility="private")
     which.change(fields_table, [state, which], table)
     approve_btn.click(approve, [state, review], approved)
 

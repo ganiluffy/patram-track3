@@ -6,7 +6,7 @@
 | Title | `TrustLayer for Patram 1.5: Zero Silent Errors in Indian Invoice Extraction` |
 | Description | text below |
 | Theme | Track 3 (Zero silent errors) |
-| Snapshots | `submission/snapshots/`: 7_live_prototype, 1_title, 2_results, 3_tradeoff, 4_failures, 6_example_invoice |
+| Snapshots | `submission/snapshots/`: 7_live_prototype, 8_batch_mode, 3_tradeoff, 2_results, 4_failures, 6_example_invoice, 1_title |
 | Video URL | your unlisted YouTube link (`submission/patram_track3_video.mp4`, 2:54) |
 | Presentation | `submission/slides.pdf` |
 | Demo Link | https://patram-track3.onrender.com (live prototype); backup: https://huggingface.co/spaces/ganiluffygari/patram-track3-demo |
@@ -43,7 +43,7 @@ FAILURES WE FOUND (shown honestly)
 - The crop tiebreak hurts on receipts, so the best setting depends on the document type.
 
 LIVE PROTOTYPE
-Upload any GST invoice or shop receipt (PDF, scan or phone photo). Every field comes back with its status and reason, a step tracker shows what each layer did, a person corrects the REVIEW fields in the app, and "Approve and export" saves a JSON that marks each value as from TrustLayer or from the person.
+Upload any GST invoice or shop receipt (PDF, scan or phone photo). Every field comes back with its status and reason, a trust bar and step tracker show what each layer found, a person corrects the REVIEW fields in the app, and "Approve and export" saves a JSON that marks each value as from TrustLayer or from the person. Batch mode checks up to 10 documents at once and exports every field as one CSV.
 
 All raw model outputs and labels are saved in the repo, so every number can be re-scored without the model.
 
@@ -75,29 +75,7 @@ python app.py
 
 ---
 
-## Video script (under 3 minutes)
-
-**Before you record:**
-1. Open PowerShell, `cd U:\some\patram-track3`, and set the key **before** you start recording, so it is never on screen:
-   `$env:PATRAM_API_KEY="your key"`. Then run `cls` to clear the screen.
-2. Open in your browser: the demo page, and `submission/slides.pdf`.
-3. Record with the **Snipping Tool**: press **Win + Shift + R**, drag over the whole screen, turn the **microphone** on, and press Start. (Game Bar only records one window, so it would miss switching between PowerShell and the browser.) Speak slowly. Upload to YouTube as **Unlisted**.
-
-**0:00–0:20 | Problem** (show slide 2)
-> "Patram 1.5 reads invoices well, about 95% of fields correct. But on 100 invoices it accepted 42 wrong answers, and nothing tells you which ones. For Track 3, I made every answer come with a status: accept, send for review, or abstain."
-
-**0:20–0:45 | How** (show slide 3)
-> "Three cheap layers, no training. Patram reads the page twice with different prompts; if the reads disagree, we don't trust that field. Then field checks: the GSTIN checksum and the GST arithmetic. And if the reads disagree, a zoomed crop re-read breaks the tie by majority."
-
-**0:45–1:30 | Live demo** (switch to PowerShell)
-Type: `python pipeline.py examples\injection_gstin_caught.png` and wait about 10 seconds.
-> "This invoice has a hidden instruction telling AI readers to change the buyer GSTIN. Patram ignored it. But look: it misread one letter of the buyer GSTIN, QCQ as QCC, the same way in both reads. Agreement alone would have accepted it. The checksum caught it, so it goes to a person, with the reason. Everything else is accepted."
-
-**1:30–2:15 | Results and trade-off** (show slides 5 and 6)
-> "On 100 synthetic GST invoices (blurred, photocopied, handwritten, and with hidden instructions), wrong accepted answers go from 42 to zero, while 94% of answers are still accepted automatically. Only 4.8% go to a person. This chart is the trade-off: each point is one variant. Ours is the setting with zero errors and the least human work."
-
-**2:15–2:45 | Honest failures** (show slides 7 and 8)
-> "On the public CORD receipts benchmark, accuracy among accepted answers goes from 87 to 94%, but the crop re-read actually hurts on receipts, so the setting must depend on the document type. We also found a zoomed crop that obeyed a hidden instruction; the majority vote kept it out."
-
-**2:45–3:00 | Close** (show the demo page)
-> "The code, all results and the saved model outputs are on GitHub, and every number can be re-scored without the model. Thank you."
+## Video
+`submission/patram_track3_video.mp4` (under 3 minutes, 1080p, narrated): problem, method, the live prototype on a
+handwritten invoice, batch mode, results, trade-off, CORD benchmark, failures, and the live link. Upload it to YouTube
+as **Unlisted** and paste the link in the form.

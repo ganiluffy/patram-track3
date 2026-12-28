@@ -35,7 +35,7 @@ code { font-family: Consolas, monospace; background: #f1f1f1; padding: 0 5px; fo
 <p class="sub" style="font-size:24pt;color:#fff">Zero silent errors in Indian invoice extraction</p>
 <p class="sub">BharatGen Patram Innovision &middot; Track 3</p>
 <p class="sub">Every field comes back as <span class="st a">ACCEPT</span> <span class="st r">REVIEW</span> <span class="st x">ABSTAIN</span></p>
-<p class="sub" style="font-size:14pt;margin-top:40px">github.com/ganiluffy/patram-track3<br>huggingface.co/spaces/ganiluffygari/patram-track3-demo</p>
+<p class="sub" style="font-size:14pt;margin-top:40px">Live prototype: patram-track3.onrender.com<br>Code: github.com/ganiluffy/patram-track3</p>
 </section>
 
 <section class="s">
@@ -142,15 +142,33 @@ The right setting depends on the document type.</p>
 </section>
 
 <section class="s">
+<h2>Live prototype: try it on your own invoice</h2>
+<div class="cols" style="grid-template-columns: 1.6fr 1fr; gap: 28px">
+<img src="snapshots/7_live_prototype.jpg" alt="TrustLayer live prototype" style="border:1px solid #ddd;border-radius:10px">
+<div>
+<ul style="margin-top:0">
+<li style="font-size:16pt">Upload a <b>PDF, scan or phone photo</b></li>
+<li style="font-size:16pt">Every field: status + reason, a trust bar and what each check found</li>
+<li style="font-size:16pt"><b>Human review:</b> fix the unsure fields, then <i>Approve and export</i> JSON</li>
+<li style="font-size:16pt"><b>Batch:</b> up to 10 documents, one CSV</li>
+</ul>
+<p style="font-size:17pt;margin-top:20px"><b>patram-track3.onrender.com</b></p>
+</div>
+</div>
+<div class="foot"><span>TrustLayer for Patram 1.5</span><span>9</span></div>
+</section>
+
+<section class="s">
 <h2>Next steps and links</h2>
 <ul>
 <li>Per-document-type settings (no crops on receipts)</li>
 <li>Payment-method field, so card amounts are not read as cash</li>
 <li>Test on real invoices with several tax rates</li>
 </ul>
-<p style="margin-top:30px"><b>Code:</b> github.com/ganiluffy/patram-track3<br>
-<b>Demo:</b> huggingface.co/spaces/ganiluffygari/patram-track3-demo</p>
+<p style="margin-top:30px"><b>Live prototype:</b> patram-track3.onrender.com<br>
+<b>Code:</b> github.com/ganiluffy/patram-track3<br>
+<b>Results page:</b> huggingface.co/spaces/ganiluffygari/patram-track3-demo</p>
 <p class="sub">Every number is reproducible from saved model outputs: <code>python evaluate.py --score-only</code></p>
-<div class="foot"><span>TrustLayer for Patram 1.5</span><span>9</span></div>
+<div class="foot"><span>TrustLayer for Patram 1.5</span><span>10</span></div>
 </section>
 </body></html>
