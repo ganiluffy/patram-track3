@@ -1,4 +1,4 @@
-from core import parse_json
+from core import judge, parse_json
 """Self-check without a GPU: python test_local.py"""
 import json
 import random

@@ -1,0 +1,14 @@
+# One-click deploy on Render: New + > Blueprint > pick this repo. Render asks for PATRAM_API_KEY.
+services:
+  - type: web
+    name: trustlayer-patram
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-demo.txt
+    startCommand: python app.py
+    healthCheckPath: /
+    envVars:
+      - key: PATRAM_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.11.9

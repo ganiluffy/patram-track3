@@ -25,12 +25,12 @@
       "+ field checks": {
         "accepted": 0.584,
         "accuracy_among_accepted": 0.8938356164383562,
-        "sent_to_review": 0.098,
-        "abstained": 0.318,
-        "abstain_correct": 0.9182389937106918,
+        "sent_to_review": 0.108,
+        "abstained": 0.308,
+        "abstain_correct": 0.948051948051948,
         "wrong_accepted": 31,
         "answers": 500,
-        "docs_fully_automatic": 0.6
+        "docs_fully_automatic": 0.59
       },
       "+ second read": {
         "accepted": 0.632,
@@ -87,12 +87,12 @@
       "+ field checks": {
         "accepted": 0.584,
         "accuracy_among_accepted": 0.8938356164383562,
-        "sent_to_review": 0.098,
-        "abstained": 0.318,
-        "abstain_correct": 0.9182389937106918,
+        "sent_to_review": 0.108,
+        "abstained": 0.308,
+        "abstain_correct": 0.948051948051948,
         "wrong_accepted": 31,
         "answers": 500,
-        "docs_fully_automatic": 0.6
+        "docs_fully_automatic": 0.59
       },
       "+ second read": {
         "accepted": 0.632,

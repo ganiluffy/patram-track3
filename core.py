@@ -42,7 +42,7 @@ def judge(schema, raw_a, raw_b, raw_crops=None, use_checks=True, use_agree=True,
     raw_a, raw_b: two reads of the whole page with different prompts.
     raw_crops:    reads of zoomed-in top and bottom crops, made only when A and B disagree.
                   If the crop read matches A or B on a field, that 2-of-3 majority settles it.
-    abstain: Patram says the field is not printed / unreadable.
+    abstain: Patram says the field is not printed / unreadable (only if its answer was valid JSON).
     review:  a field check failed for it, or the reads disagree with no majority.
     accept:  everything else.
     whole_doc: one doubtful field sends every field of the document to review (stricter).
@@ -71,9 +71,10 @@ def judge(schema, raw_a, raw_b, raw_crops=None, use_checks=True, use_agree=True,
     if whole_doc and any(flags.values()):
         for f in flags:
             flags[f] = flags[f] or ["another field of this document is in doubt"]
+    unreadable = use_checks and pa is None  # no usable answer at all: never call that "not on the page"
     out = {}
     for f in schema.FIELDS:
-        if value[f] is None and f not in disagree:
+        if value[f] is None and f not in disagree and not unreadable:
             status = "abstain"
         elif flags[f]:
             status = "review"

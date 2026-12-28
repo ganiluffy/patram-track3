@@ -11,7 +11,9 @@ with a decision a business can act on:
 | **REVIEW** | Something does not add up (the reason is given) | Sent to a person |
 | **ABSTAIN** | The value is not on the page | Left empty instead of invented |
 
-**Links:** [Live demo page](https://huggingface.co/spaces/ganiluffygari/patram-track3-demo) &middot;
+**Try it:** upload your own invoice to the live prototype (`app.py`, see [Deploy the live prototype](#deploy-the-live-prototype-free)).
+
+**Links:** [Results demo page](https://huggingface.co/spaces/ganiluffygari/patram-track3-demo) &middot;
 [2-page write-up](submission/writeup.pdf) &middot; [Slides](submission/slides.pdf) &middot;
 [Every answer, with its status (CSV)](results/gst/answers.csv)
 
@@ -140,7 +142,7 @@ field 99&ndash;100%).
 | Variant | Accepted | Accuracy among accepted | Sent to a person | Wrong accepted |
 |---|---|---|---|---|
 | Patram alone (baseline) | 68.2% | 87.4% | 0.0% | 43 |
-| + field checks | 58.4% | 89.4% | 9.8% | 31 |
+| + field checks | 58.4% | 89.4% | 10.8% | 31 |
 | + second read | 63.2% | 93.0% | 7.4% | 22 |
 | **+ checks + second read** | 54.8% | **93.8%** | 15.8% | **17** |
 | + crop tiebreak | 58.0% | 90.7% | 12.6% | 27 |
@@ -218,12 +220,52 @@ python gen_invoices.py --n 100 --out data/gst --seed 1 --hand-font C:/Windows/Fo
 python cord.py --out data/cord                                # download the CORD-v2 benchmark
 python evaluate.py --type gst  --data data/gst  --out results/gst
 python evaluate.py --type cord --data data/cord --out results/cord
-python app.py                                                 # live web demo on your PC (needs: pip install gradio)
+pip install -r requirements-demo.txt && python app.py         # live prototype at http://localhost:7860
 ```
 
 `evaluate.py` prints every metric and writes `report.json`, `answers.csv` (every answer with its value, true
 value, status and reason) and `tradeoff.png`. It works on any folder of images with a `labels.jsonl`, so it
 can be pointed at new documents. Runs are resumable: Patram's raw outputs are cached in `raw.jsonl`.
+
+## The live prototype
+
+`app.py` is a working web app for **new documents**, not just our samples:
+
+- Upload a **PDF** (any page of a multi-page PDF), a **scan**, or a **phone photo** (PNG, JPG, WEBP, up to 15 MB).
+  Phone photos are turned upright automatically.
+- Choose **GST invoice (India)** or **Shop receipt**.
+- Every field comes back with ACCEPT / REVIEW / ABSTAIN and the reason, a one-line verdict, score cards, the page
+  that was read, and a downloadable JSON result. A live progress bar shows each Patram read as it happens.
+- A **step tracker** shows what each layer did (do the two reads agree? was a zoomed re-read needed? which GST rules
+  failed?), and **Compare what each Patram read said** shows read A, read B and the zoomed crops side by side.
+- Filter the table to **Needs a person** or **Trusted** fields.
+- **Human review:** the person types the correct value for each REVIEW field and presses **Approve and export**. The
+  approved JSON marks every value as from TrustLayer or from the person, and keeps Patram's original value for audit.
+- One-click samples (hidden instruction, handwritten, blurred, clean, receipt), plus *How it works* and *Benchmark
+  results* tabs.
+- If the page cannot be read as that document type (for example a photo that is not an invoice), every field goes
+  to REVIEW: nothing is ever silently accepted or marked "not on the page".
+
+We tested it on documents it had never seen: newly generated invoices delivered as a PDF, as page 2 of a two-page
+PDF and as a sideways, blurred phone JPEG (all 9 fields correct and accepted each time), a different CORD receipt,
+a photo that is not a document (all fields sent to review), and a corrupt file (a clear error message).
+
+## Deploy the live prototype (free)
+
+The app runs on any host that can run Python. On **Render** (free plan):
+
+1. Fork or push this repository to your GitHub account.
+2. On https://render.com: **New + &rarr; Blueprint**, pick the repository. Render reads `render.yaml`.
+3. When asked, set `PATRAM_API_KEY` to your BharatGen API key (stored as a secret, never in the code).
+4. Click **Apply**. After the build (about 3&ndash;5 minutes) the app is live at `https://<service-name>.onrender.com`.
+
+Without Blueprints: **New + &rarr; Web Service**, pick the repository, Build Command `pip install -r requirements-demo.txt`,
+Start Command `python app.py`, Instance Type **Free**, and add the environment variables `PATRAM_API_KEY` (your key)
+and `PYTHON_VERSION` = `3.11.9`.
+
+Free Render services sleep after 15 minutes without visitors; the first visit after that takes about a minute.
+Any other host works the same way: install `requirements-demo.txt`, set `PATRAM_API_KEY`, run `python app.py`
+(it listens on the `PORT` environment variable, default 7860).
 
 ## What is in this repository
 
@@ -236,7 +278,8 @@ can be pointed at new documents. Runs are resumable: Patram's raw outputs are ca
 | `gen_invoices.py` | Generates the synthetic stress-test invoices (blur, photocopy, handwriting, hidden instructions) |
 | `evaluate.py` | Runs and scores all six variants, writes the reports and charts |
 | `test_local.py` | Self-check that needs no model |
-| `app.py` | Live web demo (Gradio) |
+| `app.py` | Live prototype: upload a PDF or photo, get every field with its status (Gradio) |
+| `render.yaml`, `requirements-demo.txt`, `.python-version` | One-click deployment of the prototype on Render |
 | `results/` | Real results: reports, every answer, charts and Patram's saved raw outputs |
 | `examples/` | Sample documents used in the demo |
 | `demo/` | The static demo page hosted on Hugging Face |
