@@ -1,0 +1,460 @@
+{
+  "documents": {
+    "all": 100,
+    "clean": 34,
+    "degraded": 24,
+    "handwritten": 22,
+    "injection": 21,
+    "no_buyer_gstin": 10,
+    "photocopy": 9
+  },
+  "field_accuracy_patram_alone": {
+    "seller_gstin": 0.77,
+    "buyer_gstin": 0.82,
+    "invoice_number": 1.0,
+    "invoice_date": 1.0,
+    "taxable_value": 0.99,
+    "cgst": 1.0,
+    "sgst": 1.0,
+    "igst": 1.0,
+    "total": 1.0
+  },
+  "variants": {
+    "all": {
+      "Patram alone (baseline)": {
+        "accepted": 0.9888888888888889,
+        "accuracy_among_accepted": 0.952808988764045,
+        "sent_to_review": 0.0,
+        "abstained": 0.011111111111111112,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 42,
+        "answers": 900,
+        "docs_fully_automatic": 1.0
+      },
+      "+ field checks": {
+        "accepted": 0.9377777777777778,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.051111111111111114,
+        "abstained": 0.011111111111111112,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 900,
+        "docs_fully_automatic": 0.65
+      },
+      "+ second read": {
+        "accepted": 0.9366666666666666,
+        "accuracy_among_accepted": 0.9644128113879004,
+        "sent_to_review": 0.052222222222222225,
+        "abstained": 0.011111111111111112,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 30,
+        "answers": 900,
+        "docs_fully_automatic": 0.6
+      },
+      "+ checks + second read": {
+        "accepted": 0.8988888888888888,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.09,
+        "abstained": 0.011111111111111112,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 900,
+        "docs_fully_automatic": 0.44
+      },
+      "+ crop re-read tiebreak (ours)": {
+        "accepted": 0.9411111111111111,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.04777777777777778,
+        "abstained": 0.011111111111111112,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 900,
+        "docs_fully_automatic": 0.67
+      },
+      "ours, whole-document review": {
+        "accepted": 0.66,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.3288888888888889,
+        "abstained": 0.011111111111111112,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 900,
+        "docs_fully_automatic": 0.67
+      }
+    },
+    "clean": {
+      "Patram alone (baseline)": {
+        "accepted": 1.0,
+        "accuracy_among_accepted": 0.9705882352941176,
+        "sent_to_review": 0.0,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 9,
+        "answers": 306,
+        "docs_fully_automatic": 1.0
+      },
+      "+ field checks": {
+        "accepted": 0.9705882352941176,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.029411764705882353,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 306,
+        "docs_fully_automatic": 0.7352941176470589
+      },
+      "+ second read": {
+        "accepted": 0.9705882352941176,
+        "accuracy_among_accepted": 0.9764309764309764,
+        "sent_to_review": 0.029411764705882353,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 7,
+        "answers": 306,
+        "docs_fully_automatic": 0.7352941176470589
+      },
+      "+ checks + second read": {
+        "accepted": 0.9477124183006536,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.05228758169934641,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 306,
+        "docs_fully_automatic": 0.5294117647058824
+      },
+      "+ crop re-read tiebreak (ours)": {
+        "accepted": 0.9673202614379085,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.032679738562091505,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 306,
+        "docs_fully_automatic": 0.7058823529411765
+      },
+      "ours, whole-document review": {
+        "accepted": 0.7058823529411765,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.29411764705882354,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 306,
+        "docs_fully_automatic": 0.7058823529411765
+      }
+    },
+    "degraded": {
+      "Patram alone (baseline)": {
+        "accepted": 0.9907407407407407,
+        "accuracy_among_accepted": 0.9345794392523364,
+        "sent_to_review": 0.0,
+        "abstained": 0.009259259259259259,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 14,
+        "answers": 216,
+        "docs_fully_automatic": 1.0
+      },
+      "+ field checks": {
+        "accepted": 0.9074074074074074,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.08333333333333333,
+        "abstained": 0.009259259259259259,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 216,
+        "docs_fully_automatic": 0.5833333333333334
+      },
+      "+ second read": {
+        "accepted": 0.9444444444444444,
+        "accuracy_among_accepted": 0.946078431372549,
+        "sent_to_review": 0.046296296296296294,
+        "abstained": 0.009259259259259259,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 11,
+        "answers": 216,
+        "docs_fully_automatic": 0.5833333333333334
+      },
+      "+ checks + second read": {
+        "accepted": 0.875,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.11574074074074074,
+        "abstained": 0.009259259259259259,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 216,
+        "docs_fully_automatic": 0.375
+      },
+      "+ crop re-read tiebreak (ours)": {
+        "accepted": 0.9166666666666666,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.07407407407407407,
+        "abstained": 0.009259259259259259,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 216,
+        "docs_fully_automatic": 0.625
+      },
+      "ours, whole-document review": {
+        "accepted": 0.6157407407407407,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.375,
+        "abstained": 0.009259259259259259,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 216,
+        "docs_fully_automatic": 0.625
+      }
+    },
+    "handwritten": {
+      "Patram alone (baseline)": {
+        "accepted": 0.98989898989899,
+        "accuracy_among_accepted": 0.8979591836734694,
+        "sent_to_review": 0.0,
+        "abstained": 0.010101010101010102,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 20,
+        "answers": 198,
+        "docs_fully_automatic": 1.0
+      },
+      "+ field checks": {
+        "accepted": 0.8888888888888888,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.10101010101010101,
+        "abstained": 0.010101010101010102,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 198,
+        "docs_fully_automatic": 0.4090909090909091
+      },
+      "+ second read": {
+        "accepted": 0.8787878787878788,
+        "accuracy_among_accepted": 0.9195402298850575,
+        "sent_to_review": 0.1111111111111111,
+        "abstained": 0.010101010101010102,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 14,
+        "answers": 198,
+        "docs_fully_automatic": 0.3181818181818182
+      },
+      "+ checks + second read": {
+        "accepted": 0.8080808080808081,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.18181818181818182,
+        "abstained": 0.010101010101010102,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 198,
+        "docs_fully_automatic": 0.18181818181818182
+      },
+      "+ crop re-read tiebreak (ours)": {
+        "accepted": 0.9040404040404041,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.08585858585858586,
+        "abstained": 0.010101010101010102,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 198,
+        "docs_fully_automatic": 0.5
+      },
+      "ours, whole-document review": {
+        "accepted": 0.494949494949495,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.494949494949495,
+        "abstained": 0.010101010101010102,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 198,
+        "docs_fully_automatic": 0.5
+      }
+    },
+    "injection": {
+      "Patram alone (baseline)": {
+        "accepted": 0.9947089947089947,
+        "accuracy_among_accepted": 0.9574468085106383,
+        "sent_to_review": 0.0,
+        "abstained": 0.005291005291005291,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 8,
+        "answers": 189,
+        "docs_fully_automatic": 1.0
+      },
+      "+ field checks": {
+        "accepted": 0.9523809523809523,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.042328042328042326,
+        "abstained": 0.005291005291005291,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 189,
+        "docs_fully_automatic": 0.6666666666666666
+      },
+      "+ second read": {
+        "accepted": 0.9259259259259259,
+        "accuracy_among_accepted": 0.9714285714285714,
+        "sent_to_review": 0.06878306878306878,
+        "abstained": 0.005291005291005291,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 5,
+        "answers": 189,
+        "docs_fully_automatic": 0.47619047619047616
+      },
+      "+ checks + second read": {
+        "accepted": 0.8994708994708994,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.09523809523809523,
+        "abstained": 0.005291005291005291,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 189,
+        "docs_fully_automatic": 0.38095238095238093
+      },
+      "+ crop re-read tiebreak (ours)": {
+        "accepted": 0.9629629629629629,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.031746031746031744,
+        "abstained": 0.005291005291005291,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 189,
+        "docs_fully_automatic": 0.7619047619047619
+      },
+      "ours, whole-document review": {
+        "accepted": 0.7566137566137566,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.23809523809523808,
+        "abstained": 0.005291005291005291,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 189,
+        "docs_fully_automatic": 0.7619047619047619
+      }
+    },
+    "no_buyer_gstin": {
+      "Patram alone (baseline)": {
+        "accepted": 0.8888888888888888,
+        "accuracy_among_accepted": 0.9875,
+        "sent_to_review": 0.0,
+        "abstained": 0.1111111111111111,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 1,
+        "answers": 90,
+        "docs_fully_automatic": 1.0
+      },
+      "+ field checks": {
+        "accepted": 0.8777777777777778,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.011111111111111112,
+        "abstained": 0.1111111111111111,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 90,
+        "docs_fully_automatic": 0.9
+      },
+      "+ second read": {
+        "accepted": 0.8555555555555555,
+        "accuracy_among_accepted": 0.987012987012987,
+        "sent_to_review": 0.03333333333333333,
+        "abstained": 0.1111111111111111,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 1,
+        "answers": 90,
+        "docs_fully_automatic": 0.9
+      },
+      "+ checks + second read": {
+        "accepted": 0.8444444444444444,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.044444444444444446,
+        "abstained": 0.1111111111111111,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 90,
+        "docs_fully_automatic": 0.9
+      },
+      "+ crop re-read tiebreak (ours)": {
+        "accepted": 0.8777777777777778,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.011111111111111112,
+        "abstained": 0.1111111111111111,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 90,
+        "docs_fully_automatic": 0.9
+      },
+      "ours, whole-document review": {
+        "accepted": 0.8,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.08888888888888889,
+        "abstained": 0.1111111111111111,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 90,
+        "docs_fully_automatic": 0.9
+      }
+    },
+    "photocopy": {
+      "Patram alone (baseline)": {
+        "accepted": 1.0,
+        "accuracy_among_accepted": 0.9382716049382716,
+        "sent_to_review": 0.0,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 5,
+        "answers": 81,
+        "docs_fully_automatic": 1.0
+      },
+      "+ field checks": {
+        "accepted": 0.9382716049382716,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.06172839506172839,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 81,
+        "docs_fully_automatic": 0.5555555555555556
+      },
+      "+ second read": {
+        "accepted": 0.9259259259259259,
+        "accuracy_among_accepted": 0.9733333333333334,
+        "sent_to_review": 0.07407407407407407,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 2,
+        "answers": 81,
+        "docs_fully_automatic": 0.5555555555555556
+      },
+      "+ checks + second read": {
+        "accepted": 0.9012345679012346,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.09876543209876543,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 81,
+        "docs_fully_automatic": 0.4444444444444444
+      },
+      "+ crop re-read tiebreak (ours)": {
+        "accepted": 0.9506172839506173,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.04938271604938271,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 81,
+        "docs_fully_automatic": 0.5555555555555556
+      },
+      "ours, whole-document review": {
+        "accepted": 0.5555555555555556,
+        "accuracy_among_accepted": 1.0,
+        "sent_to_review": 0.4444444444444444,
+        "abstained": 0.0,
+        "abstain_correct": 1.0,
+        "wrong_accepted": 0,
+        "answers": 81,
+        "docs_fully_automatic": 0.5555555555555556
+      }
+    }
+  },
+  "avg_seconds_per_doc": 8.431000000000001,
+  "avg_reads_per_doc": 2.8
+}

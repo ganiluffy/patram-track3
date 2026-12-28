@@ -1,0 +1,9 @@
+transformers==4.57.6
+accelerate
+einops
+pillow
+huggingface_hub
+bitsandbytes
+datasets
+matplotlib
+# plus torch with CUDA (preinstalled on Colab)

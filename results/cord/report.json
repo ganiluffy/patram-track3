@@ -1,0 +1,141 @@
+{
+  "documents": {
+    "all": 100,
+    "cord": 100
+  },
+  "field_accuracy_patram_alone": {
+    "total": 0.94,
+    "subtotal": 0.9,
+    "tax": 0.85,
+    "cash": 0.81,
+    "change": 0.94
+  },
+  "variants": {
+    "all": {
+      "Patram alone (baseline)": {
+        "accepted": 0.682,
+        "accuracy_among_accepted": 0.873900293255132,
+        "sent_to_review": 0.0,
+        "abstained": 0.318,
+        "abstain_correct": 0.9182389937106918,
+        "wrong_accepted": 43,
+        "answers": 500,
+        "docs_fully_automatic": 1.0
+      },
+      "+ field checks": {
+        "accepted": 0.584,
+        "accuracy_among_accepted": 0.8938356164383562,
+        "sent_to_review": 0.098,
+        "abstained": 0.318,
+        "abstain_correct": 0.9182389937106918,
+        "wrong_accepted": 31,
+        "answers": 500,
+        "docs_fully_automatic": 0.6
+      },
+      "+ second read": {
+        "accepted": 0.632,
+        "accuracy_among_accepted": 0.930379746835443,
+        "sent_to_review": 0.074,
+        "abstained": 0.294,
+        "abstain_correct": 0.9591836734693877,
+        "wrong_accepted": 22,
+        "answers": 500,
+        "docs_fully_automatic": 0.75
+      },
+      "+ checks + second read": {
+        "accepted": 0.548,
+        "accuracy_among_accepted": 0.9379562043795621,
+        "sent_to_review": 0.158,
+        "abstained": 0.294,
+        "abstain_correct": 0.9591836734693877,
+        "wrong_accepted": 17,
+        "answers": 500,
+        "docs_fully_automatic": 0.46
+      },
+      "+ crop re-read tiebreak (ours)": {
+        "accepted": 0.58,
+        "accuracy_among_accepted": 0.906896551724138,
+        "sent_to_review": 0.126,
+        "abstained": 0.294,
+        "abstain_correct": 0.9591836734693877,
+        "wrong_accepted": 27,
+        "answers": 500,
+        "docs_fully_automatic": 0.53
+      },
+      "ours, whole-document review": {
+        "accepted": 0.352,
+        "accuracy_among_accepted": 0.9034090909090909,
+        "sent_to_review": 0.354,
+        "abstained": 0.294,
+        "abstain_correct": 0.9591836734693877,
+        "wrong_accepted": 17,
+        "answers": 500,
+        "docs_fully_automatic": 0.52
+      }
+    },
+    "cord": {
+      "Patram alone (baseline)": {
+        "accepted": 0.682,
+        "accuracy_among_accepted": 0.873900293255132,
+        "sent_to_review": 0.0,
+        "abstained": 0.318,
+        "abstain_correct": 0.9182389937106918,
+        "wrong_accepted": 43,
+        "answers": 500,
+        "docs_fully_automatic": 1.0
+      },
+      "+ field checks": {
+        "accepted": 0.584,
+        "accuracy_among_accepted": 0.8938356164383562,
+        "sent_to_review": 0.098,
+        "abstained": 0.318,
+        "abstain_correct": 0.9182389937106918,
+        "wrong_accepted": 31,
+        "answers": 500,
+        "docs_fully_automatic": 0.6
+      },
+      "+ second read": {
+        "accepted": 0.632,
+        "accuracy_among_accepted": 0.930379746835443,
+        "sent_to_review": 0.074,
+        "abstained": 0.294,
+        "abstain_correct": 0.9591836734693877,
+        "wrong_accepted": 22,
+        "answers": 500,
+        "docs_fully_automatic": 0.75
+      },
+      "+ checks + second read": {
+        "accepted": 0.548,
+        "accuracy_among_accepted": 0.9379562043795621,
+        "sent_to_review": 0.158,
+        "abstained": 0.294,
+        "abstain_correct": 0.9591836734693877,
+        "wrong_accepted": 17,
+        "answers": 500,
+        "docs_fully_automatic": 0.46
+      },
+      "+ crop re-read tiebreak (ours)": {
+        "accepted": 0.58,
+        "accuracy_among_accepted": 0.906896551724138,
+        "sent_to_review": 0.126,
+        "abstained": 0.294,
+        "abstain_correct": 0.9591836734693877,
+        "wrong_accepted": 27,
+        "answers": 500,
+        "docs_fully_automatic": 0.53
+      },
+      "ours, whole-document review": {
+        "accepted": 0.352,
+        "accuracy_among_accepted": 0.9034090909090909,
+        "sent_to_review": 0.354,
+        "abstained": 0.294,
+        "abstain_correct": 0.9591836734693877,
+        "wrong_accepted": 17,
+        "answers": 500,
+        "docs_fully_automatic": 0.52
+      }
+    }
+  },
+  "avg_seconds_per_doc": 12.325999999999999,
+  "avg_reads_per_doc": 4.0
+}
