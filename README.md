@@ -11,9 +11,9 @@ with a decision a business can act on:
 | **REVIEW** | Something does not add up (the reason is given) | Sent to a person |
 | **ABSTAIN** | The value is not on the page | Left empty instead of invented |
 
-**Try it:** upload your own invoice to the live prototype (`app.py`, see [Deploy the live prototype](#deploy-the-live-prototype-free)).
+**Try it live: [patram-track3.onrender.com](https://patram-track3.onrender.com)** &mdash; upload your own invoice, scan or phone photo (free server: the first visit after a quiet spell takes about a minute to wake up).
 
-**Links:** [Results demo page](https://huggingface.co/spaces/ganiluffygari/patram-track3-demo) &middot;
+**Links:** [Live prototype](https://patram-track3.onrender.com) &middot; [Results demo page](https://huggingface.co/spaces/ganiluffygari/patram-track3-demo) &middot;
 [2-page write-up](submission/writeup.pdf) &middot; [Slides](submission/slides.pdf) &middot;
 [Every answer, with its status (CSV)](results/gst/answers.csv)
 

@@ -6,10 +6,10 @@
 | Title | `TrustLayer for Patram 1.5: Zero Silent Errors in Indian Invoice Extraction` |
 | Description | text below |
 | Theme | Track 3 (Zero silent errors) |
-| Snapshots | `results/gst/tradeoff.png`, `demo/injection_gstin_caught.png` |
+| Snapshots | `submission/snapshots/`: 7_live_prototype, 1_title, 2_results, 3_tradeoff, 4_failures, 6_example_invoice |
 | Video URL | your unlisted YouTube link (`submission/patram_track3_video.mp4`, 2:54) |
 | Presentation | `submission/slides.pdf` |
-| Demo Link | https://huggingface.co/spaces/ganiluffygari/patram-track3-demo |
+| Demo Link | https://patram-track3.onrender.com (live prototype); backup: https://huggingface.co/spaces/ganiluffygari/patram-track3-demo |
 | Repository URL | https://github.com/ganiluffy/patram-track3 |
 | Source Code | `submission/patram-track3-source.zip` |
 | Instructions to Run | text below |
@@ -42,10 +42,14 @@ FAILURES WE FOUND (shown honestly)
 - A zoomed crop obeyed a hidden instruction in the document. The majority vote kept it out.
 - The crop tiebreak hurts on receipts, so the best setting depends on the document type.
 
+LIVE PROTOTYPE
+Upload any GST invoice or shop receipt (PDF, scan or phone photo). Every field comes back with its status and reason, a step tracker shows what each layer did, a person corrects the REVIEW fields in the app, and "Approve and export" saves a JSON that marks each value as from TrustLayer or from the person.
+
 All raw model outputs and labels are saved in the repo, so every number can be re-scored without the model.
 
 Code: https://github.com/ganiluffy/patram-track3
-Demo: https://huggingface.co/spaces/ganiluffygari/patram-track3-demo
+Live prototype: https://patram-track3.onrender.com
+Results page: https://huggingface.co/spaces/ganiluffygari/patram-track3-demo
 Write-up: https://github.com/ganiluffy/patram-track3/blob/main/submission/writeup.pdf
 
 ## Instructions to Run (paste)
@@ -64,6 +68,9 @@ python evaluate.py --type gst  --data data/gst  --out results/gst
 python evaluate.py --type cord --data data/cord --out results/cord
 # Re-score every number from the saved model outputs and labels, no model or key needed:
 python evaluate.py --type gst --data results/gst --out results/gst --score-only
+# Live prototype (web app) at http://localhost:7860:
+pip install -r requirements-demo.txt
+python app.py
 ```
 
 ---
