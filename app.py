@@ -17,7 +17,10 @@ from PIL import Image, ImageOps
 from core import SCHEMAS, judge, merge_crops, parse_json, same
 from pipeline import load_patram, read_document
 
-ask = load_patram()
+try:
+    ask = load_patram()
+except ImportError:
+    raise SystemExit("PATRAM_API_KEY is not set. Add it as an environment variable (on Render: Environment tab).")
 
 TYPES = {"GST invoice (India)": "gst", "Shop receipt": "cord"}
 LABELS = {"seller_gstin": "Seller GSTIN", "buyer_gstin": "Buyer GSTIN", "invoice_number": "Invoice number",
