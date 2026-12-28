@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Patram 1.5: zero silent errors (slides)</title>
+<html lang="en"><head><meta charset="utf-8"><title>TrustLayer for Patram 1.5: Zero Silent Errors in Indian Invoice Extraction (slides)</title>
 <style>
 @page { size: 13.333in 7.5in; margin: 0; }
 body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1d1f; }
@@ -31,7 +31,8 @@ code { font-family: Consolas, monospace; background: #f1f1f1; padding: 0 5px; fo
 </style></head><body>
 
 <section class="s title">
-<h1>Patram 1.5:<br>zero silent errors</h1>
+<h1>TrustLayer<br>for Patram 1.5</h1>
+<p class="sub" style="font-size:24pt;color:#fff">Zero silent errors in Indian invoice extraction</p>
 <p class="sub">BharatGen Patram Innovision &middot; Track 3</p>
 <p class="sub">Every field comes back as <span class="st a">ACCEPT</span> <span class="st r">REVIEW</span> <span class="st x">ABSTAIN</span></p>
 <p class="sub" style="font-size:14pt;margin-top:40px">github.com/ganiluffy/patram-track3<br>huggingface.co/spaces/ganiluffygari/patram-track3-demo</p>
@@ -42,7 +43,7 @@ code { font-family: Consolas, monospace; background: #f1f1f1; padding: 0 5px; fo
 <p>Patram alone reads our GST invoices <b>95.3%</b> correctly. That sounds good, until you ask: <b>which 4.7% are wrong?</b></p>
 <p>On 100 invoices it accepted <b>42 wrong answers</b> with full confidence: wrong GSTINs, wrong amounts. Nobody would know.</p>
 <p>An accounts team cannot use a model that is silently wrong. It needs to know <b>when to trust it and when to look</b>.</p>
-<div class="foot"><span>Patram 1.5: zero silent errors</span><span>2</span></div>
+<div class="foot"><span>TrustLayer for Patram 1.5</span><span>2</span></div>
 </section>
 
 <section class="s">
@@ -54,7 +55,7 @@ code { font-family: Consolas, monospace; background: #f1f1f1; padding: 0 5px; fo
 </div>
 <p style="margin-top:28px"><span class="st a">ACCEPT</span> no reason to doubt &nbsp; <span class="st r">REVIEW</span> any reason, shown to the person &nbsp; <span class="st x">ABSTAIN</span> not on the page</p>
 <p class="sub">Full-precision Patram 1.5 7B via BharatGen's hosted API &middot; 2.8 reads, 8.4 s per invoice</p>
-<div class="foot"><span>Patram 1.5: zero silent errors</span><span>3</span></div>
+<div class="foot"><span>TrustLayer for Patram 1.5</span><span>3</span></div>
 </section>
 
 <section class="s">
@@ -72,7 +73,7 @@ code { font-family: Consolas, monospace; background: #f1f1f1; padding: 0 5px; fo
 </div>
 </div>
 <p class="sub">All invoices synthetic and labelled as such. No real personal or financial documents. Nothing trained.</p>
-<div class="foot"><span>Patram 1.5: zero silent errors</span><span>4</span></div>
+<div class="foot"><span>TrustLayer for Patram 1.5</span><span>4</span></div>
 </section>
 
 <section class="s">
@@ -84,13 +85,14 @@ code { font-family: Consolas, monospace; background: #f1f1f1; padding: 0 5px; fo
 <div><b>4.8%</b><span>sent to a person</span></div>
 </div>
 <table>
-<tr><th>Stress type</th><th>Wrong accepted: Patram alone &rarr; ours</th><th>Accepted by ours</th></tr>
+<tr><th>Stress type</th><th>Wrong accepted: Patram alone &rarr; TrustLayer</th><th>Accepted by TrustLayer</th></tr>
 <tr><td>Handwritten</td><td>20 &rarr; 0</td><td>90.4%</td></tr>
 <tr><td>Blurred / skewed</td><td>14 &rarr; 0</td><td>91.7%</td></tr>
 <tr><td>Hidden prompt injection</td><td>8 &rarr; 0</td><td>96.3%</td></tr>
 <tr><td>Photocopied</td><td>5 &rarr; 0</td><td>95.1%</td></tr>
+<tr><td>Clean</td><td>9 &rarr; 0</td><td>96.7%</td></tr>
 </table>
-<div class="foot"><span>Patram 1.5: zero silent errors</span><span>5</span></div>
+<div class="foot"><span>TrustLayer for Patram 1.5</span><span>5</span></div>
 </section>
 
 <section class="s">
@@ -104,13 +106,13 @@ code { font-family: Consolas, monospace; background: #f1f1f1; padding: 0 5px; fo
 <tr><td>+ checks</td><td>5.1%</td><td>0</td></tr>
 <tr><td>+ second read</td><td>5.2%</td><td>30</td></tr>
 <tr><td>+ checks + read</td><td>9.0%</td><td>0</td></tr>
-<tr class="ours"><td>ours</td><td>4.8%</td><td>0</td></tr>
+<tr class="ours"><td>TrustLayer</td><td>4.8%</td><td>0</td></tr>
 <tr><td>whole-doc review</td><td>32.9%</td><td>0</td></tr>
 </table>
-<p style="font-size:15pt">Ours: the fewest answers sent to a person among the settings with zero silent errors.</p>
+<p style="font-size:15pt">TrustLayer: the fewest answers sent to a person among the settings with zero silent errors.</p>
 </div>
 </div>
-<div class="foot"><span>Patram 1.5: zero silent errors</span><span>6</span></div>
+<div class="foot"><span>TrustLayer for Patram 1.5</span><span>6</span></div>
 </section>
 
 <section class="s">
@@ -125,7 +127,7 @@ code { font-family: Consolas, monospace; background: #f1f1f1; padding: 0 5px; fo
 <p style="margin-top:22px"><b>Honest result:</b> on receipts the crop tiebreak <b>hurts</b>. Long, narrow receipts lose context when cropped.
 The right setting depends on the document type.</p>
 <p class="sub">Most remaining errors: card payments read as cash, and values CORD never labelled.</p>
-<div class="foot"><span>Patram 1.5: zero silent errors</span><span>7</span></div>
+<div class="foot"><span>TrustLayer for Patram 1.5</span><span>7</span></div>
 </section>
 
 <section class="s">
@@ -136,7 +138,7 @@ The right setting depends on the document type.</p>
 <li><b>Prompt echo:</b> Patram copied hints into JSON keys (<code>"total (amount to pay)"</code>). Fixed in the parser.</li>
 <li><b>Limit:</b> a field with no checksum or arithmetic behind it can still be wrong in the same way twice.</li>
 </ul>
-<div class="foot"><span>Patram 1.5: zero silent errors</span><span>8</span></div>
+<div class="foot"><span>TrustLayer for Patram 1.5</span><span>8</span></div>
 </section>
 
 <section class="s">
@@ -149,6 +151,6 @@ The right setting depends on the document type.</p>
 <p style="margin-top:30px"><b>Code:</b> github.com/ganiluffy/patram-track3<br>
 <b>Demo:</b> huggingface.co/spaces/ganiluffygari/patram-track3-demo</p>
 <p class="sub">Every number is reproducible from saved model outputs: <code>python evaluate.py --score-only</code></p>
-<div class="foot"><span>Patram 1.5: zero silent errors</span><span>9</span></div>
+<div class="foot"><span>TrustLayer for Patram 1.5</span><span>9</span></div>
 </section>
 </body></html>

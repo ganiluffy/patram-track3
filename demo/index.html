@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Patram 1.5: zero silent errors</title><style>
+<title>TrustLayer for Patram 1.5: Zero Silent Errors in Indian Invoice Extraction</title><style>
 body{font:16px/1.5 system-ui,sans-serif;margin:0;background:#f7f7f5;color:#1d1d1f}main{max-width:1150px;margin:auto;padding:24px}
 h1{margin:.2em 0}.kpis{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}.kpi{background:#fff;border-radius:10px;padding:14px 18px;flex:1;min-width:180px;box-shadow:0 1px 3px #0001}
 .kpi b{display:block;font-size:28px}.card{background:#fff;border-radius:10px;padding:16px 20px;margin:18px 0;box-shadow:0 1px 3px #0001}
@@ -9,11 +9,11 @@ tr.ours{background:#eef7ee;font-weight:600}.mono{font-family:ui-monospace,monosp
 .accept{background:#e3f4e5;color:#1e6b2a}.review{background:#fff1d6;color:#8a5a00}.abstain{background:#e9eaee;color:#444}
 .charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.charts img{width:100%}@media(max-width:800px){.pair,.charts{grid-template-columns:1fr}}
 a{color:#0b5cad}.scroll,.pair>table{overflow-x:auto}.pair>div{overflow-x:auto}</style></head><body><main>
-<h1>Patram 1.5: zero silent errors</h1>
-<p>BharatGen Patram Innovision, Track 3. Every field Patram extracts comes back as <span class='st accept'>ACCEPT</span> (trusted),
+<h1>TrustLayer for Patram 1.5</h1><p style='font-size:20px;margin-top:0'><b>Zero silent errors in Indian invoice extraction</b></p>
+<p>BharatGen Patram Innovision, Track 3. TrustLayer wraps Patram 1.5 so every field it extracts comes back as <span class='st accept'>ACCEPT</span> (trusted),
 <span class='st review'>REVIEW</span> (send to a person) or <span class='st abstain'>ABSTAIN</span> (not on the page).
 Patram reads each page twice with different prompts, re-reads zoomed crops when the reads disagree, and checks GSTIN checksums and GST arithmetic.</p>
-<p>This page shows <b>saved results from real runs</b> of full-precision Patram 1.5. Live code: run <code>app.py</code> from the repository.
+<p>This page shows <b>saved results from real runs</b> of full-precision Patram 1.5. Code, full results and every saved model output: <a href='https://github.com/ganiluffy/patram-track3'>github.com/ganiluffy/patram-track3</a>.
 All invoices are synthetic; receipts are from the public CORD-v2 test set.</p>
 <div class=kpis><div class=kpi><b>42 &rarr; 0</b>wrong answers accepted (900 GST answers)</div>
 <div class=kpi><b>94.1%</b>answers accepted automatically</div><div class=kpi><b>100.0%</b>accuracy among accepted</div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Patram 1.5: zero silent errors (write-up)</title>
+<html lang="en"><head><meta charset="utf-8"><title>TrustLayer for Patram 1.5: Zero Silent Errors in Indian Invoice Extraction (write-up)</title>
 <style>
 @page { size: A4; margin: 13mm 14mm; }
 body { font: 9.6pt/1.38 "Segoe UI", system-ui, sans-serif; color: #1d1d1f; margin: 0; }
@@ -20,13 +20,14 @@ code { font: 8.6pt ui-monospace, Consolas, monospace; background: #f4f4f4; paddi
 .page2 { break-before: page; }
 </style></head><body>
 
-<h1>Patram 1.5: zero silent errors</h1>
+<h1>TrustLayer for Patram 1.5</h1>
+<p style="font-size:11.5pt;margin:0 0 2px"><b>Zero silent errors in Indian invoice extraction</b></p>
 <p class="sub">BharatGen Patram Innovision, Track 3 &middot; Code: github.com/ganiluffy/patram-track3 &middot;
 Demo: huggingface.co/spaces/ganiluffygari/patram-track3-demo</p>
 
 <h2>1. Problem and idea</h2>
 <p>A document model that is right 95% of the time is still unusable for invoices if nobody knows <i>which</i> 5% is wrong.
-We wrap Patram 1.5 so that every extracted field comes back with a status:
+TrustLayer wraps Patram 1.5 so that every extracted field comes back with a status:
 <span class="st a">ACCEPT</span> (trusted, no human needed), <span class="st r">REVIEW</span> (send to a person, with the reason) or
 <span class="st x">ABSTAIN</span> (the value is not on the page). The goal is the Track 3 goal: accept as many answers as possible while
 accepting almost no wrong ones, and measure the trade-off.</p>
@@ -62,8 +63,8 @@ clean 34, blurred/skewed/low-resolution 24, handwritten-style 22, hidden prompt-
 <tr><td>+ field checks</td><td>93.8%</td><td>100.0%</td><td>5.1%</td><td>0</td></tr>
 <tr><td>+ second read</td><td>93.7%</td><td>96.4%</td><td>5.2%</td><td>30</td></tr>
 <tr><td>+ checks + second read</td><td>89.9%</td><td>100.0%</td><td>9.0%</td><td>0</td></tr>
-<tr class="ours"><td>+ crop tiebreak (ours)</td><td>94.1%</td><td>100.0%</td><td>4.8%</td><td>0</td></tr>
-<tr><td>ours, whole-doc review</td><td>66.0%</td><td>100.0%</td><td>32.9%</td><td>0</td></tr>
+<tr class="ours"><td>+ crop tiebreak (TrustLayer)</td><td>94.1%</td><td>100.0%</td><td>4.8%</td><td>0</td></tr>
+<tr><td>TrustLayer, whole-doc review</td><td>66.0%</td><td>100.0%</td><td>32.9%</td><td>0</td></tr>
 </table>
 </div>
 <div>
@@ -79,7 +80,7 @@ clean 34, blurred/skewed/low-resolution 24, handwritten-style 22, hidden prompt-
 <p class="sub">~30% of CORD answers are abstentions (cash/change not printed on card payments); 96% of abstentions are correct.</p>
 </div>
 </div>
-<p><b>By stress type on GST</b> (wrong accepted, Patram alone &rarr; ours; share accepted by ours): handwritten 20 &rarr; 0 (90.4%),
+<p><b>By stress type on GST</b> (wrong accepted, Patram alone &rarr; TrustLayer; share accepted by TrustLayer): handwritten 20 &rarr; 0 (90.4%),
 blurred 14 &rarr; 0 (91.7%), injection 8 &rarr; 0 (96.3%), photocopy 5 &rarr; 0 (95.1%). Abstain 1.1%, all on B2C invoices, all correct.
 67% of invoices needed no human at all.</p>
 
@@ -90,7 +91,7 @@ blurred 14 &rarr; 0 (91.7%), injection 8 &rarr; 0 (96.3%), photocopy 5 &rarr; 0 
 <img src="../results/cord/tradeoff.png" alt="CORD trade-off">
 </div>
 <p>Each point is one variant: x = share of answers sent to a person, y = accuracy among accepted answers. On invoices, checks alone
-already remove every silent error; the second read and crop tiebreak then win back coverage, so ours sends the fewest answers to a person
+already remove every silent error; the second read and crop tiebreak then win back coverage, so TrustLayer sends the fewest answers to a person
 (4.8%) of the error-free settings. Whole-document review is the conservative extreme: same zero errors, seven times the human work.</p>
 
 <h2>6. Failures we found (and what they teach)</h2>
